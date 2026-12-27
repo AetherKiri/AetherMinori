@@ -273,7 +273,7 @@ impl Headless {
         let Some(get_plugin_debug_info) = provider.get_plugin_debug_info else {
             return String::new();
         };
-        let mut buffer = vec![0i8; 8192];
+        let mut buffer = vec![0 as c_char; 8192];
         let mut written = 0u32;
         let result = unsafe {
             get_plugin_debug_info(
